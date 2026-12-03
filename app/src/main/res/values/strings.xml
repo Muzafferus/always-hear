@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Always Hear</string>
+
+    <string name="status_on_title">Active</string>
+    <string name="status_on_body">Calls and messages from your people will ring even in silent or Do Not Disturb mode.</string>
+    <string name="status_off_title">Paused</string>
+    <string name="status_off_body">Turn on to start listening.</string>
+    <string name="status_setup_title">Setup needed</string>
+    <plurals name="status_missing">
+        <item quantity="one">%d permission is missing.</item>
+        <item quantity="other">%d permissions are missing.</item>
+    </plurals>
+
+    <string name="names_title">Names</string>
+    <string name="names_desc">Contact name in WhatsApp or Telegram, Instagram username or profile name. Part of the name is enough.</string>
+    <string name="names_hint">e.g. Mom</string>
+    <string name="numbers_title">Phone numbers</string>
+    <string name="numbers_desc">For regular phone calls. Any format works.</string>
+    <string name="numbers_hint">+994 50 123 45 67</string>
+    <string name="add">Add</string>
+    <string name="remove">Remove</string>
+    <string name="empty_entries">Nothing added yet.</string>
+
+    <string name="perm_title">Permissions</string>
+    <string name="perm_all_ok">All set.</string>
+    <string name="grant">Allow</string>
+    <string name="perm_listener">Read notifications</string>
+    <string name="perm_listener_desc">To see who is writing or calling in WhatsApp, Instagram, Telegram and SMS.</string>
+    <string name="perm_dnd">Override Do Not Disturb</string>
+    <string name="perm_dnd_desc">To make sound even when Do Not Disturb is on.</string>
+    <string name="perm_phone">Phone calls</string>
+    <string name="perm_phone_desc">To recognise the number of a regular incoming call.</string>
+    <string name="perm_notifications">Show notifications</string>
+    <string name="perm_notifications_desc">Needed for the background service that plays the sound.</string>
+    <string name="perm_battery">Unrestricted battery</string>
+    <string name="perm_battery_desc">So Android does not stop the app in the background.</string>
+    <string name="restricted_title">Can\'t turn on notification access?</string>
+    <string name="restricted_body">Android blocks it for apps installed outside the Play Store. Open App info → ⋮ → Allow restricted settings, then try again.</string>
+    <string name="open_app_info">Open App info</string>
+
+    <string name="test_title">Test</string>
+    <string name="test_desc">Put the phone on silent and check that the sound plays.</string>
+    <string name="test_play">Play sound</string>
+    <string name="test_stop">Stop</string>
+
+    <string name="recent_title">Recent notifications</string>
+    <string name="recent_desc">Names exactly as they appear in notifications. Tap + to add one to your list.</string>
+    <string name="recent_empty">No notifications yet.</string>
+    <string name="clear">Clear</string>
+
+    <string name="service_channel">Background service</string>
+    <string name="service_title">Always Hear is on</string>
+    <string name="service_text">Will alert you even in silent mode</string>
+</resources>

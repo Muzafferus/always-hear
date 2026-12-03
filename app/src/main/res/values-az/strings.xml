@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="status_on_title">Aktivdir</string>
+    <string name="status_on_body">Seçdiyin insanlardan gələn zəng və mesajlar səssiz və «Narahat etməyin» rejimində də çalacaq.</string>
+    <string name="status_off_title">Dayandırılıb</string>
+    <string name="status_off_body">İşə salmaq üçün aç.</string>
+    <string name="status_setup_title">Quraşdırma tamamlanmayıb</string>
+    <plurals name="status_missing">
+        <item quantity="one">%d icazə çatışmır.</item>
+        <item quantity="other">%d icazə çatışmır.</item>
+    </plurals>
+
+    <string name="names_title">Adlar</string>
+    <string name="names_desc">WhatsApp və ya Telegram-dakı kontakt adı, Instagram istifadəçi adı və ya profil adı. Adın bir hissəsi kifayətdir.</string>
+    <string name="names_hint">məs. Anam</string>
+    <string name="numbers_title">Telefon nömrələri</string>
+    <string name="numbers_desc">Adi zənglər üçün. İstənilən formatda yaza bilərsən.</string>
+    <string name="numbers_hint">+994 50 123 45 67</string>
+    <string name="add">Əlavə et</string>
+    <string name="remove">Sil</string>
+    <string name="empty_entries">Hələ heç nə əlavə edilməyib.</string>
+
+    <string name="perm_title">İcazələr</string>
+    <string name="perm_all_ok">Hamısı hazırdır.</string>
+    <string name="grant">İcazə ver</string>
+    <string name="perm_listener">Bildirişləri oxumaq</string>
+    <string name="perm_listener_desc">WhatsApp, Instagram, Telegram və SMS-də kimin yazdığını və zəng etdiyini görmək üçün.</string>
+    <string name="perm_dnd">«Narahat etməyin» rejimini keçmək</string>
+    <string name="perm_dnd_desc">«Narahat etməyin» açıq olanda da səs çıxarmaq üçün.</string>
+    <string name="perm_phone">Telefon zəngləri</string>
+    <string name="perm_phone_desc">Adi gələn zəngin nömrəsini tanımaq üçün.</string>
+    <string name="perm_notifications">Bildiriş göstərmək</string>
+    <string name="perm_notifications_desc">Səsi çalan fon xidməti üçün lazımdır.</string>
+    <string name="perm_battery">Batareya məhdudiyyəti olmadan</string>
+    <string name="perm_battery_desc">Android tətbiqi fonda dayandırmasın deyə.</string>
+    <string name="restricted_title">Bildiriş icazəsi açılmır?</string>
+    <string name="restricted_body">Android Play Store-dan kənar quraşdırılan tətbiqlər üçün bunu bağlayır. Tətbiq məlumatı → ⋮ → «Məhdud ayarlara icazə ver», sonra yenidən yoxla.</string>
+    <string name="open_app_info">Tətbiq məlumatını aç</string>
+
+    <string name="test_title">Yoxlama</string>
+    <string name="test_desc">Telefonu səssizə qoy və səsin çaldığını yoxla.</string>
+    <string name="test_play">Səsi çal</string>
+    <string name="test_stop">Dayandır</string>
+
+    <string name="recent_title">Son bildirişlər</string>
+    <string name="recent_desc">Bildirişlərdə görünən adlar. Siyahına əlavə etmək üçün + düyməsinə bas.</string>
+    <string name="recent_empty">Hələ bildiriş yoxdur.</string>
+    <string name="clear">Təmizlə</string>
+
+    <string name="service_channel">Fon xidməti</string>
+    <string name="service_title">Always Hear aktivdir</string>
+    <string name="service_text">Səssiz rejimdə də xəbər verəcək</string>
+</resources>
