@@ -341,8 +341,8 @@ private fun PermissionsSection(perms: List<Pair<Permission, Boolean>>, onGrant: 
                             tint = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                         )
                     },
-                    trailingContent = if (ok) null else @Composable {
-                        FilledTonalButton(onClick = { onGrant(p) }) { Text(stringResource(R.string.grant)) }
+                    trailingContent = {
+                        if (!ok) FilledTonalButton(onClick = { onGrant(p) }) { Text(stringResource(R.string.grant)) }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = if (ok) Modifier else Modifier.clickable { onGrant(p) },
@@ -400,8 +400,8 @@ private fun RecentSection(
         icon = Icons.Filled.List,
         title = stringResource(R.string.recent_title),
         desc = stringResource(R.string.recent_desc),
-        action = if (entries.isEmpty()) null else @Composable {
-            TextButton(onClick = onClear) { Text(stringResource(R.string.clear)) }
+        action = {
+            if (entries.isNotEmpty()) TextButton(onClick = onClear) { Text(stringResource(R.string.clear)) }
         },
     ) {
         if (entries.isEmpty()) {
