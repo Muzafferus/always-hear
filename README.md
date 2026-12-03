@@ -53,7 +53,7 @@ Requires JDK 17 and the Android SDK.
 # app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Or open the folder in Android Studio and press **Run ▶**. Every push to `main` is built by GitHub Actions; tagging `v*` publishes a release with the APK.
+Or open the folder in Android Studio and press **Run ▶**. Every push to `main` is built by GitHub Actions. Publishing a GitHub release attaches `AlwaysHear.apk` to it automatically.
 
 Tested on Pixel 8 Pro with Android 17. `targetSdk` is kept at 34 on purpose: apps targeting Android 17 get stricter background-audio rules.
 
