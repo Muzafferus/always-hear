@@ -1,435 +1,351 @@
-@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@file:OptIn(ExperimentalMaterial3Api::class)
 
 package io.github.muzafferus.alwayshear
 
+import android.Manifest
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.List
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Phone
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material.icons.rounded.Contacts
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.People
+import androidx.compose.material.icons.rounded.PersonAdd
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.InputChip
-import androidx.compose.material3.InputChipDefaults
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import io.github.muzafferus.alwayshear.ui.ActivityScreen
 import io.github.muzafferus.alwayshear.ui.AlwaysHearTheme
+import io.github.muzafferus.alwayshear.ui.PeopleScreen
+import io.github.muzafferus.alwayshear.ui.PersonEditor
+import io.github.muzafferus.alwayshear.ui.SettingsScreen
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        if (Prefs.enabled(this)) KeepAliveService.start(this)
-        setContent { AlwaysHearTheme { HomeScreen() } }
+        Store.migrate(this)
+        if (Store.settings(this).enabled) KeepAliveService.start(this)
+        // Extras are used by the screenshot test: tab = 0..2, open_first = open the first card.
+        val tab = intent.getIntExtra("tab", 0).coerceIn(0, 2)
+        val openFirst = intent.getBooleanExtra("open_first", false)
+        setContent { AlwaysHearTheme { App(tab, openFirst) } }
     }
 }
 
+/** Short messages at the bottom of the screen. */
+class Toaster(private val host: SnackbarHostState, private val scope: CoroutineScope) {
+    fun show(message: String, action: String? = null, onAction: () -> Unit = {}) {
+        scope.launch {
+            host.currentSnackbarData?.dismiss()
+            val r = host.showSnackbar(message, action, withDismissAction = action == null, duration = SnackbarDuration.Short)
+            if (r == SnackbarResult.ActionPerformed) onAction()
+        }
+    }
+}
+
+/** Everything the screens read, re-read after each change and on every return to the app. */
+data class AppData(
+    val people: List<Person>,
+    val settings: Settings,
+    val perms: List<Pair<Permission, Boolean>>,
+    val recent: List<RecentLog.Entry>,
+) {
+    val missing get() = perms.count { !it.second }
+}
+
 @Composable
-private fun HomeScreen() {
+private fun App(initialTab: Int, openFirst: Boolean) {
     val ctx = LocalContext.current
+    val storeV by Store.version.collectAsState()
+    val logV by RecentLog.version.collectAsState()
+    var resumeTick by remember { mutableIntStateOf(0) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { resumeTick++ }
 
-    // Re-read permissions and the recent list every time the screen comes back.
-    var tick by remember { mutableIntStateOf(0) }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { tick++ }
+    val data = remember(storeV, logV, resumeTick) {
+        AppData(
+            people = Store.people(ctx),
+            settings = Store.settings(ctx),
+            perms = Permission.entries.map { it to it.granted(ctx) },
+            recent = RecentLog.read(ctx),
+        )
+    }
 
-    val perms = remember(tick) { Permission.entries.map { it to it.granted(ctx) } }
-    val missing = perms.count { !it.second }
-    val recent = remember(tick) { RecentLog.read(ctx) }
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val toaster = remember { Toaster(snackbar, scope) }
 
-    var enabled by remember { mutableStateOf(Prefs.enabled(ctx)) }
-    var names by remember { mutableStateOf(Prefs.names(ctx)) }
-    var numbers by remember { mutableStateOf(Prefs.numbers(ctx)) }
-
-    val requester = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
-        tick++
+    val requester = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { r ->
+        resumeTick++
         // Denied for good: the system dialog no longer shows, so open App info instead.
-        if (result.values.any { !it }) ctx.startActivity(Permission.appInfo(ctx))
+        if (r.values.any { !it }) ctx.startActivity(Permission.appInfo(ctx))
     }
+    val grant: (Permission) -> Unit = { p -> p.runtime()?.let { requester.launch(it) } ?: p.openSettings(ctx) }
 
-    val setEnabled = { on: Boolean ->
-        enabled = on
-        Prefs.setEnabled(ctx, on)
-        if (on) KeepAliveService.start(ctx) else KeepAliveService.stop(ctx)
-    }
-    val setNames = { v: List<String> -> names = v; Prefs.setNames(ctx, v) }
+    var tab by rememberSaveable { mutableIntStateOf(initialTab) }
+    var editing by rememberSaveable { mutableStateOf(if (openFirst) data.people.firstOrNull()?.id else null) }
 
-    val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    Scaffold(
-        modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
-        topBar = {
-            LargeTopAppBar(
-                title = { Text(stringResource(R.string.app_name)) },
-                scrollBehavior = scroll,
-            )
+    BackHandler(enabled = editing != null) { editing = null }
+
+    AnimatedContent(
+        targetState = editing,
+        transitionSpec = {
+            if (targetState != null) {
+                (slideInHorizontally { it / 4 } + fadeIn()) togetherWith fadeOut()
+            } else {
+                fadeIn() togetherWith (slideOutHorizontally { it / 4 } + fadeOut())
+            }
         },
-    ) { padding ->
-        LazyColumn(
-            contentPadding = PaddingValues(
+        label = "editor",
+    ) { id ->
+        if (id != null) {
+            val person = data.people.firstOrNull { it.id == id }
+            if (person == null) {
+                LaunchedEffect(id) { editing = null }
+            } else {
+                PersonEditor(
+                    person = person,
+                    all = data.people,
+                    snackbar = snackbar,
+                    toaster = toaster,
+                    onBack = { editing = null },
+                    onOpen = { editing = it },
+                )
+            }
+        } else {
+            MainTabs(
+                tab = tab,
+                onTab = { tab = it },
+                data = data,
+                snackbar = snackbar,
+                toaster = toaster,
+                onGrant = grant,
+                onOpen = { editing = it },
+            )
+        }
+    }
+}
+
+private data class TabSpec(val title: Int, val icon: ImageVector)
+
+private val tabs = listOf(
+    TabSpec(R.string.tab_people, Icons.Rounded.People),
+    TabSpec(R.string.tab_activity, Icons.Rounded.History),
+    TabSpec(R.string.tab_settings, Icons.Rounded.Settings),
+)
+
+@Composable
+private fun MainTabs(
+    tab: Int,
+    onTab: (Int) -> Unit,
+    data: AppData,
+    snackbar: SnackbarHostState,
+    toaster: Toaster,
+    onGrant: (Permission) -> Unit,
+    onOpen: (String) -> Unit,
+) {
+    val ctx = LocalContext.current
+    var addSheet by remember { mutableStateOf(false) }
+
+    val newEmptyCard = {
+        val p = Person()
+        Store.upsert(ctx, p)
+        onOpen(p.id)
+    }
+    val pickContact = rememberContactPicker(toaster) { picked ->
+        val p = Person(
+            name = picked.name,
+            aliases = listOfNotNull(picked.name.ifBlank { null }),
+            numbers = picked.numbers,
+            photoUri = picked.photoUri,
+        )
+        Store.upsert(ctx, p)
+        onOpen(p.id)
+    }
+
+    key(tab) {
+        val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+        Scaffold(
+            modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
+            topBar = {
+                LargeTopAppBar(
+                    title = {
+                        Text(if (tab == 0) stringResource(R.string.app_name) else stringResource(tabs[tab].title))
+                    },
+                    actions = {
+                        if (tab == 1 && data.recent.isNotEmpty()) {
+                            TextButton(onClick = { RecentLog.clear(ctx) }) { Text(stringResource(R.string.clear)) }
+                        }
+                    },
+                    scrollBehavior = scroll,
+                )
+            },
+            bottomBar = {
+                NavigationBar {
+                    tabs.forEachIndexed { i, t ->
+                        NavigationBarItem(
+                            selected = tab == i,
+                            onClick = { onTab(i) },
+                            icon = { Icon(t.icon, null) },
+                            label = { Text(stringResource(t.title)) },
+                        )
+                    }
+                }
+            },
+            floatingActionButton = {
+                if (tab == 0 && data.people.isNotEmpty()) {
+                    ExtendedFloatingActionButton(
+                        onClick = { addSheet = true },
+                        icon = { Icon(Icons.Rounded.PersonAdd, null) },
+                        text = { Text(stringResource(R.string.add_person)) },
+                    )
+                }
+            },
+            snackbarHost = { SnackbarHost(snackbar) },
+        ) { padding ->
+            val contentPadding = PaddingValues(
                 start = 16.dp,
                 end = 16.dp,
                 top = padding.calculateTopPadding() + 8.dp,
-                bottom = padding.calculateBottomPadding() + 32.dp,
-            ),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            item { StatusCard(enabled, missing, setEnabled) }
-
-            item {
-                EntriesSection(
-                    icon = Icons.Filled.Person,
-                    title = stringResource(R.string.names_title),
-                    desc = stringResource(R.string.names_desc),
-                    hint = stringResource(R.string.names_hint),
-                    entries = names,
-                    keyboardType = KeyboardType.Text,
-                    onChange = setNames,
-                )
-            }
-
-            item {
-                EntriesSection(
-                    icon = Icons.Filled.Phone,
-                    title = stringResource(R.string.numbers_title),
-                    desc = stringResource(R.string.numbers_desc),
-                    hint = stringResource(R.string.numbers_hint),
-                    entries = numbers,
-                    keyboardType = KeyboardType.Phone,
-                    onChange = { v -> numbers = v; Prefs.setNumbers(ctx, v) },
-                )
-            }
-
-            item {
-                PermissionsSection(perms) { p ->
-                    val runtime = p.runtime()
-                    if (runtime != null) requester.launch(runtime) else p.openSettings(ctx)
-                }
-            }
-
-            item { TestSection() }
-
-            item {
-                RecentSection(
-                    entries = recent,
-                    names = names,
-                    onAdd = { title -> if (names.none { it.equals(title, true) }) setNames(names + title) },
-                    onClear = { RecentLog.clear(ctx); tick++ },
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun StatusCard(enabled: Boolean, missing: Int, onToggle: (Boolean) -> Unit) {
-    val cs = MaterialTheme.colorScheme
-    val (container, content) = when {
-        !enabled -> cs.surfaceContainerHighest to cs.onSurface
-        missing > 0 -> cs.errorContainer to cs.onErrorContainer
-        else -> cs.primaryContainer to cs.onPrimaryContainer
-    }
-    val title = when {
-        !enabled -> stringResource(R.string.status_off_title)
-        missing > 0 -> stringResource(R.string.status_setup_title)
-        else -> stringResource(R.string.status_on_title)
-    }
-    val body = when {
-        !enabled -> stringResource(R.string.status_off_body)
-        missing > 0 -> pluralStringResource(R.plurals.status_missing, missing, missing)
-        else -> stringResource(R.string.status_on_body)
-    }
-
-    Card(
-        onClick = { onToggle(!enabled) },
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
-        colors = CardDefaults.cardColors(containerColor = container, contentColor = content),
-    ) {
-        Row(Modifier.padding(24.dp), verticalAlignment = Alignment.CenterVertically) {
-            Surface(shape = CircleShape, color = content.copy(alpha = 0.12f), contentColor = content, modifier = Modifier.size(56.dp)) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        if (enabled && missing > 0) Icons.Filled.Warning else Icons.Filled.Notifications,
-                        contentDescription = null,
-                        modifier = Modifier.size(28.dp),
-                    )
-                }
-            }
-            Spacer(Modifier.width(16.dp))
-            Column(Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleLarge)
-                Text(body, style = MaterialTheme.typography.bodyMedium)
-            }
-            Spacer(Modifier.width(12.dp))
-            Switch(checked = enabled, onCheckedChange = onToggle)
-        }
-    }
-}
-
-@Composable
-private fun Section(
-    icon: ImageVector,
-    title: String,
-    desc: String? = null,
-    action: (@Composable () -> Unit)? = null,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-    ) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                Spacer(Modifier.width(12.dp))
-                Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                action?.invoke()
-            }
-            if (desc != null) {
-                Text(desc, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            content()
-        }
-    }
-}
-
-@Composable
-private fun EntriesSection(
-    icon: ImageVector,
-    title: String,
-    desc: String,
-    hint: String,
-    entries: List<String>,
-    keyboardType: KeyboardType,
-    onChange: (List<String>) -> Unit,
-) {
-    var input by rememberSaveable { mutableStateOf("") }
-    val add = {
-        val v = input.trim()
-        if (v.isNotEmpty() && entries.none { it.equals(v, ignoreCase = true) }) onChange(entries + v)
-        input = ""
-    }
-
-    Section(icon, title, desc) {
-        if (entries.isEmpty()) {
-            Text(
-                stringResource(R.string.empty_entries),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.outline,
+                bottom = padding.calculateBottomPadding() + 24.dp,
             )
-        } else {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                entries.forEach { e ->
-                    InputChip(
-                        selected = false,
-                        onClick = { onChange(entries - e) },
-                        label = { Text(e) },
-                        trailingIcon = {
-                            Icon(
-                                Icons.Filled.Close,
-                                contentDescription = stringResource(R.string.remove),
-                                modifier = Modifier.size(InputChipDefaults.IconSize),
-                            )
-                        },
-                    )
-                }
-            }
-        }
-        OutlinedTextField(
-            value = input,
-            onValueChange = { input = it },
-            placeholder = { Text(hint) },
-            singleLine = true,
-            shape = MaterialTheme.shapes.large,
-            keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { add() }),
-            trailingIcon = {
-                IconButton(onClick = add, enabled = input.isNotBlank()) {
-                    Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.add))
-                }
-            },
-            modifier = Modifier.fillMaxWidth(),
-        )
-    }
-}
-
-@Composable
-private fun PermissionsSection(perms: List<Pair<Permission, Boolean>>, onGrant: (Permission) -> Unit) {
-    val ctx = LocalContext.current
-    val allOk = perms.all { it.second }
-    Section(
-        icon = Icons.Filled.Lock,
-        title = stringResource(R.string.perm_title),
-        desc = if (allOk) stringResource(R.string.perm_all_ok) else null,
-    ) {
-        Column {
-            perms.forEach { (p, ok) ->
-                ListItem(
-                    headlineContent = { Text(stringResource(p.title)) },
-                    supportingContent = { Text(stringResource(p.desc)) },
-                    leadingContent = {
-                        Icon(
-                            if (ok) Icons.Filled.CheckCircle else Icons.Filled.Warning,
-                            contentDescription = null,
-                            tint = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                        )
-                    },
-                    trailingContent = {
-                        if (!ok) FilledTonalButton(onClick = { onGrant(p) }) { Text(stringResource(R.string.grant)) }
-                    },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = if (ok) Modifier else Modifier.clickable { onGrant(p) },
+            when (tab) {
+                0 -> PeopleScreen(
+                    data = data,
+                    padding = contentPadding,
+                    onGrant = onGrant,
+                    onOpen = onOpen,
+                    onPickContact = pickContact,
+                    onEmptyCard = newEmptyCard,
                 )
-            }
-        }
-
-        val listenerOk = perms.firstOrNull { it.first == Permission.LISTENER }?.second ?: true
-        if (!listenerOk) {
-            Card(
-                shape = MaterialTheme.shapes.large,
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-            ) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Filled.Info, contentDescription = null)
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.restricted_title), style = MaterialTheme.typography.titleSmall)
-                    }
-                    Text(stringResource(R.string.restricted_body), style = MaterialTheme.typography.bodyMedium)
-                    TextButton(onClick = { ctx.startActivity(Permission.appInfo(ctx)) }) {
-                        Text(stringResource(R.string.open_app_info))
-                    }
-                }
+                1 -> ActivityScreen(data = data, padding = contentPadding, toaster = toaster, onOpen = onOpen)
+                else -> SettingsScreen(data = data, padding = contentPadding, toaster = toaster, onGrant = onGrant)
             }
         }
     }
-}
 
-@Composable
-private fun TestSection() {
-    val ctx = LocalContext.current
-    Section(Icons.Filled.PlayArrow, stringResource(R.string.test_title), stringResource(R.string.test_desc)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(onClick = { LoudAlert.start(ctx, "test", call = false) }, modifier = Modifier.weight(1f)) {
-                Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.test_play))
-            }
-            OutlinedButton(onClick = { LoudAlert.stop() }, modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.test_stop))
-            }
-        }
-    }
-}
-
-@Composable
-private fun RecentSection(
-    entries: List<RecentLog.Entry>,
-    names: List<String>,
-    onAdd: (String) -> Unit,
-    onClear: () -> Unit,
-) {
-    Section(
-        icon = Icons.Filled.List,
-        title = stringResource(R.string.recent_title),
-        desc = stringResource(R.string.recent_desc),
-        action = {
-            if (entries.isNotEmpty()) TextButton(onClick = onClear) { Text(stringResource(R.string.clear)) }
-        },
-    ) {
-        if (entries.isEmpty()) {
+    if (addSheet) {
+        ModalBottomSheet(onDismissRequest = { addSheet = false }, sheetState = rememberModalBottomSheetState()) {
             Text(
-                stringResource(R.string.recent_empty),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.outline,
+                stringResource(R.string.add_person),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
             )
-        } else {
-            Column {
-                entries.forEach { e ->
-                    val known = names.any { e.title.contains(it.removePrefix("@"), ignoreCase = true) }
-                    ListItem(
-                        headlineContent = { Text(e.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        supportingContent = { Text("${e.app} · ${e.time}") },
-                        trailingContent = {
-                            if (known) {
-                                Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                            } else {
-                                IconButton(onClick = { onAdd(e.title) }) {
-                                    Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.add))
-                                }
-                            }
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    )
-                }
+            SheetItem(Icons.Rounded.Contacts, R.string.add_from_contacts, R.string.add_from_contacts_desc) {
+                addSheet = false
+                pickContact()
             }
+            SheetItem(Icons.Rounded.Edit, R.string.add_empty_card, R.string.add_empty_card_desc) {
+                addSheet = false
+                newEmptyCard()
+            }
+            Spacer(Modifier.height(24.dp))
         }
+    }
+}
+
+@Composable
+private fun SheetItem(icon: ImageVector, title: Int, desc: Int, onClick: () -> Unit) {
+    ListItem(
+        headlineContent = { Text(stringResource(title)) },
+        supportingContent = { Text(stringResource(desc)) },
+        leadingContent = { Icon(icon, null, tint = MaterialTheme.colorScheme.primary) },
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        modifier = Modifier
+            .padding(horizontal = 8.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick),
+    )
+}
+
+/**
+ * Returns a function that opens the contact picker. With contacts access the whole contact
+ * (all numbers, photo) is read; without it, the system picker for a single number is used.
+ */
+@Composable
+fun rememberContactPicker(toaster: Toaster, onPicked: (Contacts.Picked) -> Unit): () -> Unit {
+    val ctx = LocalContext.current
+    val noNumber = stringResource(R.string.contact_no_number)
+    val limited = stringResource(R.string.contacts_limited)
+
+    val handle = { p: Contacts.Picked? ->
+        if (p != null) {
+            if (p.numbers.isEmpty()) toaster.show(noNumber)
+            onPicked(p)
+        }
+    }
+    val pickContact = rememberLauncherForActivityResult(ActivityResultContracts.PickContact()) { uri ->
+        if (uri != null) handle(Contacts.readContact(ctx, uri))
+    }
+    val pickPhone = rememberLauncherForActivityResult(Contacts.PickPhone()) { uri ->
+        if (uri != null) handle(Contacts.readPhone(ctx, uri))
+    }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) {
+            pickContact.launch(null)
+        } else {
+            toaster.show(limited)
+            pickPhone.launch(Unit)
+        }
+    }
+    return {
+        if (Contacts.canRead(ctx)) pickContact.launch(null) else ask.launch(Manifest.permission.READ_CONTACTS)
     }
 }

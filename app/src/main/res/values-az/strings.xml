@@ -1,30 +1,152 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Tabs -->
+    <string name="tab_people">İnsanlar</string>
+    <string name="tab_activity">Fəaliyyət</string>
+    <string name="tab_settings">Ayarlar</string>
+
+    <!-- Status -->
     <string name="status_on_title">Aktivdir</string>
-    <string name="status_on_body">Seçdiyin insanlardan gələn zəng və mesajlar səssiz və «Narahat etməyin» rejimində də çalacaq.</string>
-    <string name="status_off_title">Dayandırılıb</string>
-    <string name="status_off_body">İşə salmaq üçün aç.</string>
+    <string name="status_on_body">Seçdiyin insanların zəngi və mesajı səssiz rejimdə də gələcək.</string>
+    <string name="status_off_title">Söndürülüb</string>
+    <string name="status_off_body">Heç nə səssiz rejimi keçməyəcək.</string>
+    <string name="status_paused_title">Saat %s-dək dayandırılıb</string>
+    <string name="status_paused_body">İndi yenidən açmaq üçün «Davam et» düyməsinə bas.</string>
     <string name="status_setup_title">Quraşdırma tamamlanmayıb</string>
     <plurals name="status_missing">
         <item quantity="one">%d icazə çatışmır.</item>
         <item quantity="other">%d icazə çatışmır.</item>
     </plurals>
+    <string name="pause_for">Dayandır</string>
+    <string name="pause_1h">1 saat</string>
+    <string name="pause_3h">3 saat</string>
+    <string name="pause_morning">Səhər 7:00-dək</string>
+    <string name="resume">Davam et</string>
 
-    <string name="names_title">Adlar</string>
-    <string name="names_desc">WhatsApp və ya Telegram-dakı kontakt adı, Instagram istifadəçi adı və ya profil adı. Adın bir hissəsi kifayətdir.</string>
-    <string name="names_hint">məs. Anam</string>
-    <string name="numbers_title">Telefon nömrələri</string>
-    <string name="numbers_desc">Adi zənglər üçün. İstənilən formatda yaza bilərsən.</string>
-    <string name="numbers_hint">+994 50 123 45 67</string>
+    <!-- People -->
+    <string name="people_title">İnsanlar</string>
+    <string name="people_empty_title">Kim həmişə eşidilməlidir?</string>
+    <string name="people_empty_body">Kontaktı seç və ya kart yarat, sonra onun WhatsApp, Telegram və ya Instagram-da necə göründüyünü yaz.</string>
+    <string name="add_person">İnsan əlavə et</string>
+    <string name="add_from_contacts">Kontaktlardan seç</string>
+    <string name="add_from_contacts_desc">Ad və bütün nömrələr avtomatik yazılır</string>
+    <string name="add_empty_card">Boş kart yarat</string>
+    <string name="add_empty_card_desc">Adları və nömrələri özün yaz</string>
+    <string name="unnamed">Adsız</string>
+    <plurals name="count_names">
+        <item quantity="one">%d ad</item>
+        <item quantity="other">%d ad</item>
+    </plurals>
+    <plurals name="count_numbers">
+        <item quantity="one">%d nömrə</item>
+        <item quantity="other">%d nömrə</item>
+    </plurals>
+    <string name="person_nothing">Hələ heç nə əlavə edilməyib</string>
+    <string name="person_off">Söndürülüb</string>
+    <string name="migrated_title">Siyahın karta köçürüldü</string>
+    <string name="migrated_body">Əvvəl əlavə etdiyin hər şey «Adsız» kartındadır. Ona ad vermək üçün kartı aç və ya ad, yaxud nömrəyə basıb onu ayrıca karta köçür.</string>
+    <string name="got_it">Aydındır</string>
+
+    <!-- Editor -->
+    <string name="editor_name">Ad</string>
+    <string name="editor_name_hint">məs. Anam</string>
+    <string name="editor_name_help">Bu ad bildirişlərdə də axtarılır.</string>
+    <string name="editor_enabled">Bu insan üçün aktivdir</string>
+    <string name="editor_aliases">Bildirişdəki adlar</string>
+    <string name="editor_aliases_help">WhatsApp, Telegram, Instagram və digər tətbiqlər necə göstərirsə, elə yaz. Adın bir hissəsi kifayətdir. Köçürmək və ya silmək üçün ada bas.</string>
+    <string name="editor_aliases_hint">məs. Anam ❤️ və ya anna.smith</string>
+    <string name="editor_numbers">Telefon nömrələri</string>
+    <string name="editor_numbers_help">Adi zəng və SMS üçün. İstənilən formatda yaza bilərsən.</string>
+    <string name="editor_numbers_hint">+994 50 123 45 67</string>
+    <string name="editor_from_contact">Kontaktdan əlavə et</string>
+    <string name="editor_sound">Səs</string>
+    <string name="sound_call">Zəng səsi</string>
+    <string name="sound_message">Mesaj səsi</string>
+    <string name="sound_default">Telefonun standart səsi</string>
+    <string name="sound_volume">Səs səviyyəsi</string>
+    <string name="sound_vibrate">Vibrasiya</string>
+    <string name="sound_test_call">Zəngi yoxla</string>
+    <string name="sound_test_message">Mesajı yoxla</string>
+    <string name="stop">Dayandır</string>
+    <string name="delete_person">Kartı sil</string>
+    <string name="delete_confirm_title">Bu kart silinsin?</string>
+    <string name="delete_confirm_body">«%s» kartından gələn zəng və mesajlar artıq səssiz rejimi keçməyəcək.</string>
+    <string name="delete">Sil</string>
+    <string name="cancel">Ləğv et</string>
+    <string name="back">Geri</string>
+    <string name="more">Daha çox</string>
     <string name="add">Əlavə et</string>
     <string name="remove">Sil</string>
-    <string name="empty_entries">Hələ heç nə əlavə edilməyib.</string>
+    <string name="move_to">Köçür</string>
+    <string name="move_new_card">Yeni kart</string>
+    <string name="moved_to">«%s» kartına köçürüldü</string>
+    <string name="open">Aç</string>
+    <string name="contacts_limited">Kontaktlara icazə olmadan bir dəfəyə yalnız bir nömrə seçmək olar.</string>
+    <string name="contact_no_number">Bu kontaktın telefon nömrəsi yoxdur.</string>
 
+    <!-- Activity -->
+    <string name="activity_title">Fəaliyyət</string>
+    <string name="activity_desc">İzlənən tətbiqlərdən son bildirişlər və zənglər. Adlar tətbiqlərin göstərdiyi kimidir. Karta əlavə etmək üçün + düyməsinə bas.</string>
+    <string name="activity_empty_title">Hələ heç nə yoxdur</string>
+    <string name="activity_empty_body">Kimsə izlənən tətbiqdə yazanda və ya zəng edəndə burada görünəcək.</string>
+    <string name="clear">Təmizlə</string>
+    <string name="reason_person">Çaldı · %s</string>
+    <string name="reason_repeat">Çaldı · təkrar zəng</string>
+    <string name="reason_keyword">Çaldı · «%s»</string>
+    <string name="reason_reminder">Xatırlatma · %s</string>
+    <string name="add_to_card_title">«%s» hansı karta əlavə olunsun?</string>
+    <string name="added_to">«%s» kartına əlavə olundu</string>
+    <string name="known_entry">Artıq kartdadır</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="rules_title">Əlavə qaydalar</string>
+    <string name="rule_repeat">Təkrar zəng</string>
+    <string name="rule_repeat_desc">Kimsə 3 dəqiqə ərzində iki dəfə zəng etsə, siyahında olmasa belə, ikinci zəng səslə gələcək.</string>
+    <string name="rule_keyword">Təcili sözlər</string>
+    <string name="rule_keyword_desc">Kimdən gəlməsindən asılı olmayaraq, bu sözlərdən birini daşıyan mesaj səslə gələcək.</string>
+    <string name="rule_keyword_hint">Söz əlavə et</string>
+    <string name="rule_reminder">Xatırlatma</string>
+    <string name="rule_reminder_desc">Mesaj hələ oxunmayıbsa, səs yenidən çalınacaq, ən çox 3 dəfə.</string>
+    <string name="reminder_off">Yox</string>
+    <string name="reminder_min">%d dəq</string>
+    <string name="rule_quiet">Sakit saatlar</string>
+    <string name="rule_quiet_desc">Bu saatlarda yalnız zənglər səslə gəlir. Mesajlar səssiz qalır.</string>
+    <string name="quiet_from">Başlanğıc</string>
+    <string name="quiet_to">Son</string>
+    <string name="confirm">Təsdiqlə</string>
+    <string name="apps_title">Tətbiqlər</string>
+    <string name="apps_desc">Hansı tətbiqlərin səssiz rejimi keçə biləcəyini seç.</string>
+    <string name="app_sms">SMS</string>
+    <string name="app_phone">Telefon zəngləri</string>
+    <string name="tile_title">Sürətli ayarlar düyməsi</string>
+    <string name="tile_desc">Always Hear-i ekranın yuxarısındakı paneldən açıb-bağla. Tətbiqi açmaq üçün düyməni basılı saxla.</string>
+    <string name="tile_add">Düyməni əlavə et</string>
+    <string name="tile_manual">Ekranı yuxarıdan iki dəfə aşağı çək, qələm işarəsinə bas və «Always Hear» düyməsini öz düymələrinin arasına sürüşdür.</string>
+    <string name="backup_title">Ehtiyat nüsxə</string>
+    <string name="backup_desc">Kartlarını və ayarlarını fayla saxla və ya, məsələn, yeni telefonda fayldan bərpa et.</string>
+    <string name="backup_export">Fayla saxla</string>
+    <string name="backup_import">Fayldan bərpa et</string>
+    <string name="import_confirm_title">Hər şey əvəz olunsun?</string>
+    <string name="import_confirm_body">Hazırkı kartların və ayarların fayldakılarla əvəz olunacaq.</string>
+    <string name="import_replace">Əvəz et</string>
+    <plurals name="import_ok">
+        <item quantity="one">%d kart bərpa olundu</item>
+        <item quantity="other">%d kart bərpa olundu</item>
+    </plurals>
+    <string name="import_bad">Bu fayl Always Hear ehtiyat nüsxəsi deyil.</string>
+    <string name="export_ok">Ehtiyat nüsxə saxlanıldı</string>
+    <string name="about_title">Haqqında</string>
+    <string name="about_version">Versiya %s</string>
+    <string name="about_privacy">İnternet icazəsi yoxdur. Hər şey bu telefonda qalır.</string>
+    <string name="about_source">GitHub-da mənbə kodu</string>
+
+    <!-- Permissions -->
     <string name="perm_title">İcazələr</string>
     <string name="perm_all_ok">Hamısı hazırdır.</string>
     <string name="grant">İcazə ver</string>
     <string name="perm_listener">Bildirişləri oxumaq</string>
-    <string name="perm_listener_desc">WhatsApp, Instagram, Telegram və SMS-də kimin yazdığını və zəng etdiyini görmək üçün.</string>
+    <string name="perm_listener_desc">WhatsApp, Telegram, Instagram və digər tətbiqlərdə kimin yazdığını və zəng etdiyini görmək üçün.</string>
     <string name="perm_dnd">«Narahat etməyin» rejimini keçmək</string>
     <string name="perm_dnd_desc">«Narahat etməyin» açıq olanda da səs çıxarmaq üçün.</string>
     <string name="perm_phone">Telefon zəngləri</string>
@@ -37,17 +159,23 @@
     <string name="restricted_body">Android Play Store-dan kənar quraşdırılan tətbiqlər üçün bunu bağlayır. Tətbiq məlumatı → ⋮ → «Məhdud ayarlara icazə ver», sonra yenidən yoxla.</string>
     <string name="open_app_info">Tətbiq məlumatını aç</string>
 
+    <!-- Test -->
     <string name="test_title">Yoxlama</string>
     <string name="test_desc">Telefonu səssizə qoy və səsin çaldığını yoxla.</string>
     <string name="test_play">Səsi çal</string>
     <string name="test_stop">Dayandır</string>
 
-    <string name="recent_title">Son bildirişlər</string>
-    <string name="recent_desc">Bildirişlərdə görünən adlar. Siyahına əlavə etmək üçün + düyməsinə bas.</string>
-    <string name="recent_empty">Hələ bildiriş yoxdur.</string>
-    <string name="clear">Təmizlə</string>
-
+    <!-- Service notification and tile -->
     <string name="service_channel">Fon xidməti</string>
     <string name="service_title">Always Hear aktivdir</string>
-    <string name="service_text">Səssiz rejimdə də xəbər verəcək</string>
+    <string name="service_text">Seçdiyin insanlar səssiz rejimi keçəcək</string>
+    <string name="notif_playing">Səs çalınır</string>
+    <string name="notif_paused">Saat %s-dək dayandırılıb</string>
+    <string name="notif_paused_text">Zəng və mesajlar səssiz rejimi keçməyəcək.</string>
+    <string name="action_stop_sound">Səsi dayandır</string>
+    <string name="action_pause_hour">1 saat dayandır</string>
+    <string name="action_resume">Davam et</string>
+    <string name="tile_on">Aktiv</string>
+    <string name="tile_off">Söndürülüb</string>
+    <string name="tile_paused_until">%s-dək</string>
 </resources>

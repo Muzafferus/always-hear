@@ -2,31 +2,159 @@
 <resources>
     <string name="app_name" translatable="false">Always Hear</string>
 
+    <!-- Tabs -->
+    <string name="tab_people">People</string>
+    <string name="tab_activity">Activity</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Status -->
     <string name="status_on_title">Active</string>
-    <string name="status_on_body">Calls and messages from your people will ring even in silent or Do Not Disturb mode.</string>
-    <string name="status_off_title">Paused</string>
-    <string name="status_off_body">Turn on to start listening.</string>
+    <string name="status_on_body">Your people get through silent and Do Not Disturb.</string>
+    <string name="status_off_title">Off</string>
+    <string name="status_off_body">Nothing will ring through silent mode.</string>
+    <string name="status_paused_title">Paused until %s</string>
+    <string name="status_paused_body">Tap Resume to turn it back on now.</string>
     <string name="status_setup_title">Setup needed</string>
     <plurals name="status_missing">
         <item quantity="one">%d permission is missing.</item>
         <item quantity="other">%d permissions are missing.</item>
     </plurals>
+    <string name="pause_for">Pause for</string>
+    <string name="pause_1h">1 hour</string>
+    <string name="pause_3h">3 hours</string>
+    <string name="pause_morning">Until 7:00</string>
+    <string name="resume">Resume</string>
 
-    <string name="names_title">Names</string>
-    <string name="names_desc">Contact name in WhatsApp or Telegram, Instagram username or profile name. Part of the name is enough.</string>
-    <string name="names_hint">e.g. Mom</string>
-    <string name="numbers_title">Phone numbers</string>
-    <string name="numbers_desc">For regular phone calls. Any format works.</string>
-    <string name="numbers_hint">+994 50 123 45 67</string>
+    <!-- People -->
+    <string name="people_title">People</string>
+    <string name="people_empty_title">Who should always get through?</string>
+    <string name="people_empty_body">Pick a contact, or create a card and type the name they appear under in WhatsApp, Telegram or Instagram.</string>
+    <string name="add_person">Add person</string>
+    <string name="add_from_contacts">Pick from contacts</string>
+    <string name="add_from_contacts_desc">Name and all phone numbers are filled in for you</string>
+    <string name="add_empty_card">Create an empty card</string>
+    <string name="add_empty_card_desc">Type names and numbers yourself</string>
+    <string name="unnamed">Unnamed</string>
+    <plurals name="count_names">
+        <item quantity="one">%d name</item>
+        <item quantity="other">%d names</item>
+    </plurals>
+    <plurals name="count_numbers">
+        <item quantity="one">%d number</item>
+        <item quantity="other">%d numbers</item>
+    </plurals>
+    <string name="person_nothing">Nothing added yet</string>
+    <string name="person_off">Off</string>
+    <string name="migrated_title">Your list moved into a card</string>
+    <string name="migrated_body">Everything you added before is in the “Unnamed” card. Open it to give it a name, or tap a name or number to move it to its own card.</string>
+    <string name="got_it">Got it</string>
+
+    <!-- Editor -->
+    <string name="editor_name">Name</string>
+    <string name="editor_name_hint">e.g. Mom</string>
+    <string name="editor_name_help">This name is also looked for in notifications.</string>
+    <string name="editor_enabled">Ring through for this person</string>
+    <string name="editor_aliases">Names in notifications</string>
+    <string name="editor_aliases_help">Exactly as WhatsApp, Telegram, Instagram and others show them. Part of a name is enough. Tap one to move or remove it.</string>
+    <string name="editor_aliases_hint">e.g. Mom ❤️ or anna.smith</string>
+    <string name="editor_numbers">Phone numbers</string>
+    <string name="editor_numbers_help">For regular calls and SMS. Any format works.</string>
+    <string name="editor_numbers_hint">+994 50 123 45 67</string>
+    <string name="editor_from_contact">Add from contacts</string>
+    <string name="editor_sound">Sound</string>
+    <string name="sound_call">Call sound</string>
+    <string name="sound_message">Message sound</string>
+    <string name="sound_default">Phone default</string>
+    <string name="sound_volume">Volume</string>
+    <string name="sound_vibrate">Vibrate</string>
+    <string name="sound_test_call">Test call</string>
+    <string name="sound_test_message">Test message</string>
+    <string name="stop">Stop</string>
+    <string name="delete_person">Delete card</string>
+    <string name="delete_confirm_title">Delete this card?</string>
+    <string name="delete_confirm_body">Calls and messages from “%s” will no longer ring through silent mode.</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+    <string name="more">More</string>
     <string name="add">Add</string>
     <string name="remove">Remove</string>
-    <string name="empty_entries">Nothing added yet.</string>
+    <string name="move_to">Move to</string>
+    <string name="move_new_card">New card</string>
+    <string name="moved_to">Moved to “%s”</string>
+    <string name="open">Open</string>
+    <string name="contacts_limited">Without contacts access only one number can be picked at a time.</string>
+    <string name="contact_no_number">This contact has no phone number.</string>
 
+    <!-- Activity -->
+    <string name="activity_title">Activity</string>
+    <string name="activity_desc">Recent notifications and calls from watched apps. Names appear exactly as the apps show them. Tap + to add one to a card.</string>
+    <string name="activity_empty_title">Nothing yet</string>
+    <string name="activity_empty_body">When someone writes or calls in a watched app, it shows up here.</string>
+    <string name="clear">Clear</string>
+    <string name="reason_person">Rang · %s</string>
+    <string name="reason_repeat">Rang · called twice</string>
+    <string name="reason_keyword">Rang · “%s”</string>
+    <string name="reason_reminder">Reminder · %s</string>
+    <string name="add_to_card_title">Add “%s” to…</string>
+    <string name="added_to">Added to “%s”</string>
+    <string name="known_entry">Already on a card</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="rules_title">Extra rules</string>
+    <string name="rule_repeat">Repeated calls</string>
+    <string name="rule_repeat_desc">If anyone calls twice within 3 minutes, the second call rings, even if they are not on your list.</string>
+    <string name="rule_keyword">Urgent words</string>
+    <string name="rule_keyword_desc">A message from anyone that contains one of these words rings.</string>
+    <string name="rule_keyword_hint">Add a word</string>
+    <string name="rule_reminder">Reminders</string>
+    <string name="rule_reminder_desc">If a message is still unread, play the sound again, up to 3 times.</string>
+    <string name="reminder_off">Off</string>
+    <string name="reminder_min">%d min</string>
+    <string name="rule_quiet">Quiet hours</string>
+    <string name="rule_quiet_desc">During these hours only calls ring. Messages stay silent.</string>
+    <string name="quiet_from">From</string>
+    <string name="quiet_to">To</string>
+    <string name="confirm">OK</string>
+    <string name="apps_title">Apps</string>
+    <string name="apps_desc">Choose which apps can ring through.</string>
+    <string name="app_whatsapp" translatable="false">WhatsApp</string>
+    <string name="app_telegram" translatable="false">Telegram</string>
+    <string name="app_instagram" translatable="false">Instagram</string>
+    <string name="app_messenger" translatable="false">Messenger</string>
+    <string name="app_viber" translatable="false">Viber</string>
+    <string name="app_signal" translatable="false">Signal</string>
+    <string name="app_sms">SMS</string>
+    <string name="app_phone">Phone calls</string>
+    <string name="tile_title">Quick Settings tile</string>
+    <string name="tile_desc">Turn Always Hear on or off from the panel at the top of the screen. Long-press the tile to open the app.</string>
+    <string name="tile_add">Add tile</string>
+    <string name="tile_manual">Swipe down twice from the top, tap the pencil and drag “Always Hear” into your tiles.</string>
+    <string name="backup_title">Backup</string>
+    <string name="backup_desc">Save your cards and settings to a file, or restore them, for example on a new phone.</string>
+    <string name="backup_export">Export</string>
+    <string name="backup_import">Import</string>
+    <string name="import_confirm_title">Replace everything?</string>
+    <string name="import_confirm_body">Your current cards and settings will be replaced with the ones in the file.</string>
+    <string name="import_replace">Replace</string>
+    <plurals name="import_ok">
+        <item quantity="one">Restored %d card</item>
+        <item quantity="other">Restored %d cards</item>
+    </plurals>
+    <string name="import_bad">This file is not an Always Hear backup.</string>
+    <string name="export_ok">Backup saved</string>
+    <string name="about_title">About</string>
+    <string name="about_version">Version %s</string>
+    <string name="about_privacy">No internet permission. Everything stays on this phone.</string>
+    <string name="about_source">Source code on GitHub</string>
+
+    <!-- Permissions -->
     <string name="perm_title">Permissions</string>
     <string name="perm_all_ok">All set.</string>
     <string name="grant">Allow</string>
     <string name="perm_listener">Read notifications</string>
-    <string name="perm_listener_desc">To see who is writing or calling in WhatsApp, Instagram, Telegram and SMS.</string>
+    <string name="perm_listener_desc">To see who is writing or calling in WhatsApp, Telegram, Instagram and other apps.</string>
     <string name="perm_dnd">Override Do Not Disturb</string>
     <string name="perm_dnd_desc">To make sound even when Do Not Disturb is on.</string>
     <string name="perm_phone">Phone calls</string>
@@ -39,17 +167,23 @@
     <string name="restricted_body">Android blocks it for apps installed outside the Play Store. Open App info → ⋮ → Allow restricted settings, then try again.</string>
     <string name="open_app_info">Open App info</string>
 
+    <!-- Test -->
     <string name="test_title">Test</string>
     <string name="test_desc">Put the phone on silent and check that the sound plays.</string>
     <string name="test_play">Play sound</string>
     <string name="test_stop">Stop</string>
 
-    <string name="recent_title">Recent notifications</string>
-    <string name="recent_desc">Names exactly as they appear in notifications. Tap + to add one to your list.</string>
-    <string name="recent_empty">No notifications yet.</string>
-    <string name="clear">Clear</string>
-
+    <!-- Service notification and tile -->
     <string name="service_channel">Background service</string>
     <string name="service_title">Always Hear is on</string>
-    <string name="service_text">Will alert you even in silent mode</string>
+    <string name="service_text">Your people will get through silent mode</string>
+    <string name="notif_playing">Playing alert</string>
+    <string name="notif_paused">Paused until %s</string>
+    <string name="notif_paused_text">Calls and messages won\'t ring through.</string>
+    <string name="action_stop_sound">Stop sound</string>
+    <string name="action_pause_hour">Pause 1 hour</string>
+    <string name="action_resume">Resume</string>
+    <string name="tile_on">On</string>
+    <string name="tile_off">Off</string>
+    <string name="tile_paused_until">Until %s</string>
 </resources>

@@ -11,9 +11,21 @@ import android.os.Looper
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.provider.Settings
+import android.util.Log
+import kotlin.math.roundToInt
 
 /** Plays the alert on the alarm stream so it gets through silent and Do Not Disturb. */
 object LoudAlert {
+    private const val TAG = "AlwaysHear"
+
+    /** How one alert should sound. */
+    data class Sound(val uri: String? = null, val volume: Float = 1f, val vibrate: Boolean = true) {
+        companion object {
+            fun of(p: Person?, call: Boolean) =
+                if (p == null) Sound() else Sound(if (call) p.callSound else p.messageSound, p.volume, p.vibrate)
+        }
+    }
+
     private val handler = Handler(Looper.getMainLooper())
     private var app: Context? = null
     private var player: MediaPlayer? = null
@@ -26,6 +38,7 @@ object LoudAlert {
         private set
     var isCall = false
         private set
+    val isPlaying get() = activeKey != null
 
     private val timeout = Runnable { stop() }
 
@@ -51,11 +64,12 @@ object LoudAlert {
             am.getStreamVolume(AudioManager.STREAM_RING) == 0
     }
 
-    fun start(context: Context, key: String, call: Boolean) {
+    fun start(context: Context, key: String, call: Boolean, sound: Sound = Sound(), why: String = "") {
         val c = context.applicationContext
         if (!call && isCall && activeKey != null) return // a message must not cut off a ringing call
         stop()
         app = c
+        Log.i(TAG, "ALERT start call=$call reason=$why key=$key")
         val am = c.getSystemService(AudioManager::class.java)
         val nm = c.getSystemService(NotificationManager::class.java)
 
@@ -68,18 +82,24 @@ object LoudAlert {
                 }
             }
             savedAlarmVolume = am.getStreamVolume(AudioManager.STREAM_ALARM)
-            am.setStreamVolume(AudioManager.STREAM_ALARM, am.getStreamMaxVolume(AudioManager.STREAM_ALARM), 0)
+            val max = am.getStreamMaxVolume(AudioManager.STREAM_ALARM)
+            val level = (max * sound.volume.coerceIn(0.1f, 1f)).roundToInt().coerceIn(1, max)
+            am.setStreamVolume(AudioManager.STREAM_ALARM, level, 0)
         } catch (_: Exception) { }
 
-        val sound = if (call) Settings.System.DEFAULT_RINGTONE_URI else Settings.System.DEFAULT_NOTIFICATION_URI
-        player = createPlayer(c, sound, call) ?: createPlayer(c, Settings.System.DEFAULT_ALARM_ALERT_URI, call)
+        val fallback = if (call) Settings.System.DEFAULT_RINGTONE_URI else Settings.System.DEFAULT_NOTIFICATION_URI
+        val chosen = sound.uri?.let { runCatching { Uri.parse(it) }.getOrNull() }
+        player = chosen?.let { createPlayer(c, it, call) }
+            ?: createPlayer(c, fallback, call)
+            ?: createPlayer(c, Settings.System.DEFAULT_ALARM_ALERT_URI, call)
         activeKey = key
         isCall = call
         startMode = am.mode
 
-        vibrate(c, call)
+        if (sound.vibrate) vibrate(c, call)
         handler.postDelayed(timeout, if (call) 60_000L else 8_000L)
         if (call) handler.postDelayed(callWatch, 1500)
+        KeepAliveService.refresh(c)
     }
 
     private fun createPlayer(c: Context, uri: Uri, loop: Boolean): MediaPlayer? = try {
@@ -112,6 +132,7 @@ object LoudAlert {
     /** With a key, stops only that alert. */
     fun stop(key: String? = null) {
         if (key != null && key != activeKey) return
+        val wasPlaying = activeKey != null
         handler.removeCallbacks(timeout)
         handler.removeCallbacks(callWatch)
         player?.let {
@@ -133,5 +154,6 @@ object LoudAlert {
         } catch (_: Exception) { }
         savedAlarmVolume = -1
         savedFilter = -1
+        if (wasPlaying) KeepAliveService.refresh(c)
     }
 }
