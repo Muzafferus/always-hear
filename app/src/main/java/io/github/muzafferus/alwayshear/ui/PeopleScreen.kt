@@ -36,7 +36,6 @@ import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -248,7 +247,7 @@ private fun StatusHero(data: AppData) {
                 }
             }
             if (state == 2) {
-                FilledTonalButton(onClick = { Store.resume(ctx) }) {
+                Button(onClick = { Store.resume(ctx) }) {
                     Icon(Icons.Rounded.PlayArrow, null, Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.resume))

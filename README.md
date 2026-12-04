@@ -6,19 +6,32 @@ Always Hear is a small Android app that lets calls and messages from a few chose
 
 🇦🇿 [Azərbaycan dilində aşağıda](#azərbaycanca)
 
+<p>
+  <img src="docs/screenshots/people.png" width="200" alt="People">
+  <img src="docs/screenshots/card.png" width="200" alt="Person card">
+  <img src="docs/screenshots/activity.png" width="200" alt="Activity">
+  <img src="docs/screenshots/settings.png" width="200" alt="Settings">
+</p>
+
 ## What it does
 
-- **WhatsApp, Instagram, Telegram and SMS** — when a chosen person writes, you hear a short sound; when they call, it rings until you answer or the call ends.
-- **Regular phone calls** — matched by phone number, in any format.
-- **Only incoming calls** — your own outgoing calls never trigger it.
-- **Group chats are ignored** — only one-to-one conversations count.
-- **Hands off when not needed** — if the phone is already on sound, Always Hear does nothing.
-- **Restores your settings** — Do Not Disturb and alarm volume go back to how they were.
+- **Person cards** — one card per person: the names they appear under in notifications, their phone numbers, and their own call sound, message sound, volume and vibration.
+- **Pick from contacts** — name, every phone number and photo are filled in for you.
+- **WhatsApp, Telegram, Instagram, Messenger, Viber, Signal and SMS** — a message plays a short sound; a call rings until you answer or it ends. Each app can be switched off.
+- **Regular phone calls** — matched by number, in any format.
+- **Repeated calls** — anyone who calls twice within 3 minutes gets through on the second call.
+- **Urgent words** — a message containing "urgent" (or any word you choose) gets through, whoever sends it.
+- **Reminders** — an unread message plays again after 5, 10 or 15 minutes, up to 3 times.
+- **Quiet hours** — at night only calls ring, messages stay silent.
+- **Pause** for 1 hour, 3 hours or until 7:00, from the app, the notification or the **Quick Settings tile**.
+- **Activity** — see which notifications arrived and which ones rang; add a name to a card with one tap.
+- **Backup** — export your cards and settings to a file and restore them on a new phone.
+- Only **incoming** calls ring, **group chats are ignored**, and nothing happens when the phone is already on sound. Do Not Disturb and alarm volume are restored afterwards.
 - **Material 3** with dynamic colour, English and Azerbaijani.
 
 ## Privacy
 
-The app has **no internet permission**. Names, numbers and the "Recent notifications" list (titles only, never message text) are stored on your phone and nowhere else.
+The app has **no internet permission**. Cards, settings and the Activity list (sender names only, never message text) are stored on your phone and nowhere else. Contacts are read only when you pick one.
 
 ## Install
 
@@ -48,16 +61,21 @@ Go back to *Play Store → profile picture → Play Protect → ⚙* and turn **
 **Step 5 — Grant permissions**
 Open Always Hear and tap **Allow** on every row until the top card turns to **Active**.
 
-> **Updating:** install the new APK the same way (Steps 1–3). Your names and numbers are kept.
+> **Updating:** install the new APK the same way (Steps 1–3). Your cards and settings are kept.
+>
+> **Coming from 1.2.0?** Version 1.2.0 was signed with a temporary key, so Android refuses to install 1.3.0 over it. Write down your names and numbers, uninstall 1.2.0 once, then install 1.3.0. From 1.3.0 on every release uses the same permanent key and updates keep your data.
 >
 > **With a computer instead:** `adb install -r AlwaysHear.apk` is never blocked by Play Protect, so Step 1 and 3 aren't needed.
 
 ## Set up
 
-- **Names** — the contact name as it appears in WhatsApp/Telegram, the Instagram username or profile name. Part of a name is enough: `Anna` also matches `Anna Work`.
-- **Phone numbers** — for regular calls.
-- **Recent notifications** shows the exact names your apps put in notifications. Tap **+** to add one.
-- Put the phone on silent and tap **Play sound** to test.
+1. On the **People** tab tap **Add person → Pick from contacts**.
+2. Open the card and check **Names in notifications**: they must match how WhatsApp, Telegram or Instagram show this person. Part of a name is enough: `Anna` also matches `Anna Work`.
+3. Not sure what name an app shows? Open **Activity**: every notification is listed exactly as it arrived. Tap **+** to add it to a card.
+4. Tap a name or number on a card to **move** it to another card or a new one.
+5. Put the phone on silent and use **Test call / Test message** on the card.
+
+Optional: in **Settings** add the Quick Settings tile and turn on repeated calls, urgent words, reminders or quiet hours.
 
 ## Permissions
 
@@ -68,6 +86,7 @@ Open Always Hear and tap **Allow** on every row until the top card turns to **Ac
 | Phone | Read the number of a regular incoming call |
 | Notifications | Run the background service (Android 17 only allows background audio while one runs) |
 | Unrestricted battery | Stop Android from killing the app |
+| Contacts (optional) | Fill a card from a contact you pick |
 
 ## Build
 
@@ -78,7 +97,9 @@ Requires JDK 17 and the Android SDK.
 # app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Or open the folder in Android Studio and press **Run ▶**. Every push to `main` is built by GitHub Actions. Publishing a GitHub release attaches `AlwaysHear.apk` to it automatically.
+Or open the folder in Android Studio and press **Run ▶**. Every push to `main` is built by GitHub Actions. Publishing a GitHub release attaches `AlwaysHear.apk` to it automatically, signed with the permanent key stored in the `KEYSTORE_BASE64` and `KEYSTORE_PASSWORD` repository secrets (the release build stops if they are missing).
+
+Pushes to `release/**` branches also run a **device test** on an Android emulator: upgrade from v1.2 data, real incoming calls (matched, repeated, phone not silent), SMS, and screenshots of every screen. Results go to the `ci-screenshots` branch.
 
 Tested on Pixel 8 Pro with Android 17. `targetSdk` is kept at 34 on purpose: apps targeting Android 17 get stricter background-audio rules.
 
@@ -95,13 +116,20 @@ Reading other apps' notifications and overriding Do Not Disturb are things Play 
 Always Hear seçdiyin bir neçə insandan gələn zəng və mesajları səssiz, titrəmə və «Narahat etməyin» rejimində də səsləndirir. Qalan hər şey səssiz qalır.
 
 **Nə edir**
-- WhatsApp, Instagram, Telegram və SMS: mesaj gələndə qısa səs, zəng gələndə cavab verənə qədər zəng səsi.
-- Adi telefon zəngləri nömrəyə görə tanınır.
-- Yalnız gələn zənglər çalır, sənin etdiyin zənglər yox.
-- Qrup çatları sayılmır.
-- Telefon onsuz da səsdədirsə, tətbiq işə qarışmır.
+- **İnsan kartları.** Hər insan üçün bir kart: bildirişlərdə göründüyü adlar, telefon nömrələri, ayrıca zəng səsi, mesaj səsi, səs səviyyəsi və vibrasiya.
+- **Kontaktlardan seçmə.** Ad, bütün nömrələr və şəkil avtomatik yazılır.
+- **WhatsApp, Telegram, Instagram, Messenger, Viber, Signal və SMS.** Mesaj gələndə qısa səs, zəng gələndə cavab verənə qədər zəng səsi. Hər tətbiqi ayrıca söndürmək olar.
+- **Adi telefon zəngləri** nömrəyə görə tanınır.
+- **Təkrar zəng.** Kimsə 3 dəqiqə ərzində iki dəfə zəng etsə, ikinci zəng səslə gəlir.
+- **Təcili sözlər.** İçində «təcili» (və ya seçdiyin başqa söz) olan mesaj kimdən gəlməsindən asılı olmayaraq səslə gəlir.
+- **Xatırlatma.** Oxunmamış mesaj 5, 10 və ya 15 dəqiqədən sonra yenidən çalır, ən çox 3 dəfə.
+- **Sakit saatlar.** Gecə yalnız zənglər səslə gəlir, mesajlar səssiz qalır.
+- **Dayandırma** 1 saat, 3 saat və ya səhər 7:00-dək: tətbiqdən, bildirişdən və ya **sürətli ayarlar düyməsindən**.
+- **Fəaliyyət.** Hansı bildirişlərin gəldiyini və hansılarının çaldığını görürsən, adı bir toxunuşla karta əlavə edirsən.
+- **Ehtiyat nüsxə.** Kartları və ayarları fayla saxla, yeni telefonda bərpa et.
+- Yalnız **gələn** zənglər çalır, **qrup çatları sayılmır**, telefon onsuz da səsdədirsə tətbiq işə qarışmır.
 
-**Məxfilik:** tətbiqin internet icazəsi yoxdur. Bütün məlumat yalnız telefonda saxlanılır.
+**Məxfilik:** tətbiqin internet icazəsi yoxdur. Bütün məlumat yalnız telefonda saxlanılır. Kontaktlar yalnız birini seçəndə oxunur.
 
 ### Quraşdırma
 
@@ -131,10 +159,12 @@ Yenə *Play Store → profil şəkli → Play Protect → ⚙* yolu ilə get və
 **5-ci addım — İcazələri ver**
 Always Hear-i aç və hər sətirdə **İcazə ver** düyməsinə bas. Yuxarıdakı kartda **Aktivdir** yazılmalıdır.
 
-**6-cı addım — Adları və nömrələri əlavə et**
-«Son bildirişlər» bölməsində adların bildirişdə necə göründüyünü görə və **+** ilə birbaşa əlavə edə bilərsən.
+**6-cı addım — İnsanları əlavə et**
+**İnsanlar** bölməsində **İnsan əlavə et → Kontaktlardan seç** düyməsinə bas. Sonra kartı aç və **Bildirişdəki adlar** hissəsini yoxla: WhatsApp, Telegram və ya Instagram onu necə göstərirsə, elə olmalıdır. Əmin deyilsənsə, **Fəaliyyət** bölməsinə bax: hər bildiriş orada gəldiyi kimi görünür, **+** ilə karta əlavə edə bilərsən. Ad və ya nömrəyə basıb onu başqa karta köçürmək olar.
 
-> **Yeniləmə:** yeni APK-nı eyni qaydada quraşdır (1–3-cü addımlar). Adların və nömrələrin qalır.
+> **Yeniləmə:** yeni APK-nı eyni qaydada quraşdır (1–3-cü addımlar). Kartların və ayarların qalır.
+>
+> **1.2.0-dan keçirsən?** 1.2.0 müvəqqəti açarla imzalanıb, ona görə Android 1.3.0-ı onun üstünə quraşdırmır. Adlarını və nömrələrini bir yerə yaz, 1.2.0-ı bir dəfə sil, sonra 1.3.0-ı quraşdır. 1.3.0-dan sonra bütün versiyalar eyni daimi açarla imzalanır və yeniləmədə data qalır.
 >
 > **Kompüterlə:** `adb install -r AlwaysHear.apk` əmri Play Protect tərəfindən bloklanmır, onda 1 və 3-cü addımlar lazım deyil.
 

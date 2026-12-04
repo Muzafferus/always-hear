@@ -104,7 +104,7 @@
     <string name="rule_repeat">Təkrar zəng</string>
     <string name="rule_repeat_desc">Kimsə 3 dəqiqə ərzində iki dəfə zəng etsə, siyahında olmasa belə, ikinci zəng səslə gələcək.</string>
     <string name="rule_keyword">Təcili sözlər</string>
-    <string name="rule_keyword_desc">Kimdən gəlməsindən asılı olmayaraq, bu sözlərdən birini daşıyan mesaj səslə gələcək.</string>
+    <string name="rule_keyword_desc">Mesajda bu sözlərdən biri olsa, kimdən gəlməsindən asılı olmayaraq səslə gələcək.</string>
     <string name="rule_keyword_hint">Söz əlavə et</string>
     <string name="rule_reminder">Xatırlatma</string>
     <string name="rule_reminder_desc">Mesaj hələ oxunmayıbsa, səs yenidən çalınacaq, ən çox 3 dəfə.</string>
