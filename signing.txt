@@ -1,0 +1,4 @@
+v1.2.0 release:
+V2 Signer: certificate SHA-256 digest: e2e766ca0edb0277260bc27184f1a1547748e225a4241c9c55916a7b5b168a6a
+this runner's key:
+V2 Signer: certificate SHA-256 digest: 844a93437e2b45702c1ccec13a23cef4b5f5cfa68ede84072000e35ae9feba5b

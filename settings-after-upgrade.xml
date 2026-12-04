@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="names">Mom&#10;anna.smith&#10;Anna | Designer</string>
+    <string name="people_json">[{&quot;id&quot;:&quot;e32164f1-b855-454c-827a-d2b5c571579d&quot;,&quot;name&quot;:&quot;&quot;,&quot;aliases&quot;:[&quot;Mom&quot;,&quot;anna.smith&quot;,&quot;Anna | Designer&quot;],&quot;numbers&quot;:[&quot;+994 50 111 22 33&quot;,&quot;+994 55 444 55 66&quot;],&quot;enabled&quot;:true,&quot;photoUri&quot;:null,&quot;callSound&quot;:null,&quot;messageSound&quot;:null,&quot;volume&quot;:1,&quot;vibrate&quot;:true}]</string>
+    <string name="numbers">+994 50 111 22 33&#10;+994 55 444 55 66</string>
+    <string name="settings_json">{&quot;enabled&quot;:true,&quot;pausedUntil&quot;:0,&quot;repeatCallers&quot;:true,&quot;keywordsEnabled&quot;:false,&quot;keywords&quot;:[&quot;təcili&quot;,&quot;urgent&quot;,&quot;срочно&quot;],&quot;reminderMinutes&quot;:0,&quot;quietEnabled&quot;:false,&quot;quietStart&quot;:1380,&quot;quietEnd&quot;:420,&quot;disabledApps&quot;:[]}</string>
+    <boolean name="enabled" value="true" />
+</map>
